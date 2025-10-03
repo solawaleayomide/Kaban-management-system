@@ -54,6 +54,7 @@ function Center({ setBoardModalOpen, setBoardType }) {
 
           <div
             onClick={() => {
+              setBoardType("add-column");
               setBoardModalOpen(true);
             }}
             className="h-screen dark:bg-[#2b2c3740] flex justify-center items-center font-semibold hover:text-[#635fc7] transition duration-300 cursor-pointer bg-[#e9effa] scrollbar-hide mb-2 mx-5 pt-[90px] min-w-[280px] text-[#828fa3] mt-[135px] rounded-lg"

@@ -17,7 +17,7 @@ function AddEditBoardModal({ setBoardModalOpen, type }) {
 
   useEffect(() => {
     console.log("Modal opened, type =", type);
-    if (type === "edit" && activeBoard) {
+    if ((type === "edit" || type === "add-column") && activeBoard) {
       setName(activeBoard.name);
       setNewColumns(
         activeBoard.columns.map((col) => ({
@@ -78,23 +78,26 @@ function AddEditBoardModal({ setBoardModalOpen, type }) {
       {/* Modal section */}
       <div className="overflow-y-scroll scrollbar-hide max-h-[95vh] bg-white dark:bg-[#2b2c37] text-black dark:text-white font-semibold shadow-md shadow-[#364e7e1a] max-w-md mx-auto w-full px-8 py-8 rounded-xl">
         <h3 className="text-base">
-          {type === "edit" ? "Edit" : "Add New"} Board
+          {type === "edit" ? "Edit" : "Add New"}{" "}
+          {type === "add-column" ? "Column" : "Board"}
         </h3>
 
         {/* Board name */}
-        <div className="mt-6 flex flex-col space-y-3">
-          <label className="text-sm dark:text-white text-gray-500">
-            Board Name
-          </label>
-          <input
-            type="text"
-            className="bg-transparent px-4 py-2 rounded-md text-sm border border-gray-600 focus:outline-[#635fc7] outline-1 ring-0"
-            placeholder="e.g Web design"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            id="board-name-input"
-          />
-        </div>
+        {(type === "edit" || type === "add") && activeBoard && (
+          <div className="mt-6 flex flex-col space-y-3">
+            <label className="text-sm dark:text-white text-gray-500">
+              Board Name
+            </label>
+            <input
+              type="text"
+              className="bg-transparent px-4 py-2 rounded-md text-sm border border-gray-600 focus:outline-[#635fc7] outline-1 ring-0"
+              placeholder="e.g Web design"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              id="board-name-input"
+            />
+          </div>
+        )}
 
         {/* Board columns */}
         <div className="mt-6 flex flex-col space-y-3">
